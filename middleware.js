@@ -9,7 +9,7 @@ export async function middleware(request) {
   const isAdminPath = url.pathname.startsWith('/dashboard');
 
   if (isAdminPath && !token) {
-    return NextResponse.redirect(new URL('/login', request.url));
+    return NextResponse.redirect(new URL('/Login', request.url));
   }
 
   if (isAdminPath && token) {
@@ -22,7 +22,7 @@ export async function middleware(request) {
       }
     } catch (err) {
       console.error('JWT Verify Error:', err);
-      return NextResponse.redirect(new URL('/login', request.url));
+      return NextResponse.redirect(new URL('/Login', request.url));
     }
   }
 

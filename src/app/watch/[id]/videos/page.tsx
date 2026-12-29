@@ -123,8 +123,7 @@ export default function CourseVideosPage() {
                     'volume',
                     'settings',
                     'fullscreen'
-                  ],
-                  disablePictureInPicture: true
+                  ]
                 }}
               />
             </div>
