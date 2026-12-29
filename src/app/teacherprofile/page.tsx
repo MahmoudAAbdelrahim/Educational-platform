@@ -93,7 +93,7 @@ const coursesData: CoursesResponse = await coursesRes.json();
 setCourses(coursesData.courses || []);
 
 // جلب الطلبات
-const purchasesRes = await fetch('/api/purchases/all');
+const purchasesRes = await fetch('/api/public/course-stats');
 const purchases: PurchaseType[] = await purchasesRes.json();
 
 const courseIds = coursesData.courses.map(c => c._id);

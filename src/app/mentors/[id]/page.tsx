@@ -70,7 +70,7 @@ export default function InstructorPublicProfile({
     );
     const coursesData = await coursesRes.json();
 
-    const purchasesRes = await fetch('/api/purchases/all');
+    const purchasesRes = await fetch('/api/public/course-stats');
     const purchases = await purchasesRes.json();
 
     const reviewsRes = await fetch(

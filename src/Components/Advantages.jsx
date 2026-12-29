@@ -21,7 +21,7 @@ const Advantages = () => {
     const fetchData = async () => {
       try {
         const [purchaseRes, courseRes, userRes] = await Promise.all([
-          fetch('/api/purchases/all'),
+          fetch('/api/public/course-stats'),
           fetch('/api/courses'),
           fetch('/api/users'),
         ]);

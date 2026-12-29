@@ -17,7 +17,7 @@ const PopularCourses = () => {
       try {
         const [courseRes, purchaseRes, teacherRes] = await Promise.all([
           fetch('/api/courses'),
-          fetch('/api/purchases/all'),
+          fetch('/api/public/course-stats'),
           fetch('/api/users'),
         ]);
 

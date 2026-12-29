@@ -26,10 +26,10 @@ export default function EditExamPage() {
 
   useEffect(() => {
     const userData = localStorage.getItem('user');
-    if (!userData) return router.push('/not-found.js');
+    if (!userData) return router.push('/not-found');
 
     const user = JSON.parse(userData);
-    if (user.role !== 'admin') return router.push('/not-found.js');
+    if (user.role !== 'admin') return router.push('/not-found');
 
     const fetchExam = async () => {
       try {

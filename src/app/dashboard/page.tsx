@@ -97,9 +97,9 @@ export default function AdminDashboard() {
   useEffect(() => {
     const loadDashboardData = async () => {
       const savedUser = localStorage.getItem('user');
-      if (!savedUser) return router.push('/not-found.js');
+      if (!savedUser) return router.push('/not-found');
       const parsedUser: User = JSON.parse(savedUser);
-      if (parsedUser.role !== 'admin') return router.push('/not-found.js');
+      if (parsedUser.role !== 'admin') return router.push('/not-found');
       setUser(parsedUser);
 
       const [usersRes, coursesRes] = await Promise.all([

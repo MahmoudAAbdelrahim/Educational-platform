@@ -59,7 +59,7 @@ export default function CoursesPage() {
       const [coursesRes, teachersRes, purchasesRes] = await Promise.all([
         fetch('/api/courses'),
         fetch('/api/users'),
-        fetch('/api/purchases/all'),
+        fetch('/api/public/course-stats'),
       ]);
 
       const coursesData = await coursesRes.json();
