@@ -92,21 +92,27 @@ const PopularCourses = () => {
                       مدرس الكورس: {getTeacherName(course.teacherId)}
                   </p>
 
-                  <div className="flex justify-between text-sm text-gray-600 mb-4">
-                    <div className="flex items-center gap-1">
-                      <MdOutlinePlayLesson />
-                      <p>{videos[course._id] || 0} دروس</p>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <PiStudentFill />
-                      <p>+{getStudentCount(course._id)} طلاب</p>
-                    </div>
+                  <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-gray-600 mb-3">
+                    {(videos[course._id] || 0) > 0 && (
+                      <div className="flex items-center gap-1">
+                        <MdOutlinePlayLesson />
+                        <p>{videos[course._id]} دروس</p>
+                      </div>
+                    )}
+                    {getStudentCount(course._id) > 0 && (
+                      <div className="flex items-center gap-1">
+                        <PiStudentFill />
+                        <p>{getStudentCount(course._id)} طالب</p>
+                      </div>
+                    )}
                   </div>
 
-                  <div className="flex items-center text-yellow-500">
-                    <FaStar /><FaStar /><FaStar /><FaStar /><FaStarHalfAlt />
-                    <div className="text-gray-800 ml-2">{course.rating || 4.5}</div>
-                  </div>
+                  {course.rating ? (
+                    <div className="flex items-center text-yellow-500">
+                      <FaStar /><FaStar /><FaStar /><FaStar /><FaStarHalfAlt />
+                      <div className="text-gray-800 ml-2">{course.rating}</div>
+                    </div>
+                  ) : null}
                 </div>
 
               </div>

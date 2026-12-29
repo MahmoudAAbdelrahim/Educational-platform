@@ -149,29 +149,38 @@ const CardCourse = () => {
                       مدرس الكورس: {getTeacherName(course.teacherId)}
                     </p>
 
-                    <div className="flex justify-between text-sm text-gray-600 mb-4">
-                      <div className="flex items-center gap-1">
-                        <MdAccessTime />
-                        <p>{durations[course._id] || '—'} دقيقة</p>
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <MdOutlinePlayLesson />
-                        <p>{videos[course._id] || 0} دروس</p>
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <PiStudentFill />
-                        <p>+{getStudentCount(course._id)} طلاب</p>
-                      </div>
+                    <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-gray-600 mb-3">
+                      {Number(durations[course._id]) > 0 && (
+                        <div className="flex items-center gap-1">
+                          <MdAccessTime />
+                          <p>{durations[course._id]} دقيقة</p>
+                        </div>
+                      )}
+                      {(videos[course._id] || 0) > 0 && (
+                        <div className="flex items-center gap-1">
+                          <MdOutlinePlayLesson />
+                          <p>{videos[course._id]} دروس</p>
+                        </div>
+                      )}
+                      {getStudentCount(course._id) > 0 && (
+                        <div className="flex items-center gap-1">
+                          <PiStudentFill />
+                          <p>{getStudentCount(course._id)} طالب</p>
+                        </div>
+                      )}
+                      {(exams[course._id] || 0) > 0 && (
+                        <div className="flex items-center gap-1 text-purple-600">
+                          <p>{exams[course._id]} امتحان</p>
+                        </div>
+                      )}
                     </div>
 
-                    <p className="text-sm text-purple-600 mb-2"> عدد الامتحانات: {exams[course._id] || 0}</p>
-
-                    <div className="flex justify-between items-center">
+                    {course.rating ? (
                       <div className="flex items-center text-yellow-500">
                         <FaStar /><FaStar /><FaStar /><FaStar /><FaStarHalfAlt />
-                        <div className="text-gray-800 ml-2">{course.rating || 4.5}</div>
+                        <div className="text-gray-800 ml-2">{course.rating}</div>
                       </div>
-                    </div>
+                    ) : null}
                   </Link>
                 </div>
               </div>
