@@ -84,6 +84,12 @@ export default function WalletPage() {
 
       <div className="rounded-2xl border border-slate-200 bg-white p-5 mb-6">
         <h2 className="font-bold mb-3 text-[var(--ink)]">شحن سريع (تجريبي)</h2>
+        <a
+          href="/wallet/fawry"
+          className="mb-3 inline-block rounded-xl border border-[var(--brand-300)] px-4 py-2 text-sm font-semibold text-[var(--brand-700)]"
+        >
+          أو ادفع عبر فوري (محاكاة)
+        </a>
         <div className="flex flex-wrap gap-2">
           {[100, 250, 500].map((v) => (
             <button
