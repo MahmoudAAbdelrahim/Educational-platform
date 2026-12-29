@@ -50,7 +50,8 @@ export async function POST(request) {
       email,
       phone,
       password: hashedPassword,
-      role: ['admin', 'teacher'].includes(role) ? role : 'user',
+      // ممنوع أي حد يسجل نفسه أدمن — الأدمن بيتعين يدويًا من الداتابيز
+      role: role === 'teacher' ? 'teacher' : 'user',
       createdAt,
     };
 
