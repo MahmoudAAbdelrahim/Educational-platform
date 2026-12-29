@@ -20,24 +20,14 @@ const Advantages = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [purchaseRes, courseRes, userRes] = await Promise.all([
-          fetch('/api/public/course-stats'),
-          fetch('/api/courses'),
-          fetch('/api/users'),
-        ]);
+        const statsRes = await fetch('/api/public/stats');
+        const stats = await statsRes.json();
 
-        const purchases = await purchaseRes.json();
-        const courses = await courseRes.json();
-        const users = await userRes.json();
-
-        const students = purchases?.length || 0;
-        const coursesLength = courses?.courses?.length || 0;
-        const teachers = users?.users?.filter(u => u.role === 'teacher').length || 0;
-
-        setStudentsCount(students);
-        setCoursesCount(coursesLength);
-        setTeachersCount(teachers);
-        setGraduatesCount(Math.floor(students * 0.6)); // مثلاً 60% من الطلاب اتخرجوا
+        // أرقام حقيقية من الداتابيز — مفيش أي نسبة تقديرية
+        setStudentsCount(Number(stats.students) || 0);
+        setCoursesCount(Number(stats.courses) || 0);
+        setTeachersCount(Number(stats.teachers) || 0);
+        setGraduatesCount(Number(stats.purchases) || 0);
       } catch (err) {
         console.error("❌ فشل تحميل بيانات الإحصائيات:", err);
       }
@@ -49,7 +39,7 @@ const Advantages = () => {
   const advantagesData = [
     {
       count: graduatesCount,
-      label: "الخريجين",
+      label: "اشتراكات",
       icon: <BiSolidBookOpen size={50} className="text-[#7CA982]" />,
     },
     {
