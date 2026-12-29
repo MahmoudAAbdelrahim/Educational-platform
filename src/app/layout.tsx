@@ -1,7 +1,15 @@
 import { ReactNode } from 'react';
+import { Cairo } from 'next/font/google';
 import './globals.css';
 import Navbar from '../Components/Navbar';
 import Footer from '../Components/Footer';
+
+const cairo = Cairo({
+  subsets: ['arabic', 'latin'],
+  weight: ['300', '400', '600', '700', '800'],
+  display: 'swap',
+  variable: '--font-cairo',
+});
 
 export const metadata = {
   title: 'CodiX - منصة تعليمية متطورة',
@@ -10,8 +18,8 @@ export const metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="ar" >
-      <body className="bg-[#F8FAFC] font-sans antialiased text-slate-900">
+    <html lang="ar" className={cairo.variable}>
+      <body className="bg-[#F8FAFC] font-sans antialiased text-slate-900 overflow-x-hidden">
         
         {/* المكون المستقل للناف بار */}
         <Navbar />

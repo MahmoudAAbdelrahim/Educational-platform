@@ -20,6 +20,7 @@ export default function CourseVideosPage() {
   const [videos, setVideos] = useState<VideoItem[]>([]);
   const [selectedVideo, setSelectedVideo] = useState<VideoItem | null>(null);
   const [loading, setLoading] = useState(true);
+  const [watermark, setWatermark] = useState('');
   const topRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -27,6 +28,7 @@ export default function CourseVideosPage() {
       const userStr = localStorage.getItem('user');
       if (!userStr) return router.push('/Login');
       const user = JSON.parse(userStr);
+      setWatermark(user?.name || user?.email || '');
 
       const purchaseCheck = await fetch('/api/purchases', {
         method: 'PUT',
@@ -87,7 +89,18 @@ export default function CourseVideosPage() {
             <h2 className="text-2xl font-semibold text-gray-700 mb-4">
               تشاهد الآن: {selectedVideo.title || 'فيديو'}
             </h2>
-            <div className="aspect-video w-full overflow-hidden rounded-2xl bg-black">
+            <div
+              className="relative aspect-video w-full overflow-hidden rounded-2xl bg-black select-none"
+              onContextMenu={(e) => e.preventDefault()}
+            >
+              {/* علامة مائية باسم الطالب لمنع إعادة النشر */}
+              {watermark && (
+                <div className="pointer-events-none absolute inset-0 z-20 flex items-end justify-start p-3">
+                  <span className="rounded bg-black/25 px-2 py-1 text-[11px] text-white/60 md:text-xs">
+                    {watermark} • CodiX
+                  </span>
+                </div>
+              )}
               <Plyr
                 source={{
                   type: 'video',
@@ -99,7 +112,10 @@ export default function CourseVideosPage() {
                   ]
                 }}
                 options={{
+                  settings: ['quality', 'speed'],
+                  disableContextMenu: true,
                   controls: [
+                    'play-large',
                     'play',
                     'progress',
                     'current-time',
@@ -108,8 +124,7 @@ export default function CourseVideosPage() {
                     'settings',
                     'fullscreen'
                   ],
-                  settings: ['quality', 'speed'],
-                  disableContextMenu: true
+                  disablePictureInPicture: true
                 }}
               />
             </div>

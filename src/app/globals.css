@@ -5,11 +5,30 @@
   --background: #B2CDB9;
   --foreground: rgb(0, 0, 0);
 
+  /* نظام ألوان CodiX الموحّد */
+  --brand-50: #F3F8F1;
+  --brand-100: #E3F0DE;
+  --brand-200: #C7E0BE;
+  --brand-300: #A6CC98;
+  --brand-400: #8CB87A;
+  --brand-500: #7CA982;
+  --brand-600: #5F8F66;
+  --brand-700: #4A7050;
+  --brand-800: #365239;
+  --brand-900: #243826;
+  --ink: #0F172A;
+  --muted: #5B6B63;
+  --surface: #FFFFFF;
+  --page: #F8FAFC;
+}
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
 }
 body {
   background: var(--background-body);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-cairo), 'Cairo', 'Segoe UI', Tahoma, sans-serif;
 }
 .nav{
   background: var(--background);
