@@ -14,11 +14,6 @@ const nextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
-  async redirects() {
-    return [
-      { source: '/login', destination: '/Login', permanent: false },
-    ];
-  },
 };
 
 module.exports = nextConfig;

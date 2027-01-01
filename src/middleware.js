@@ -6,6 +6,11 @@ export async function middleware(request) {
   const token = request.cookies.get('token')?.value;
   const url = request.nextUrl;
 
+  // المسار القديم /login بحروف صغيرة كان بيرجع 404 - بنوجّهه لصفحة الدخول الفعلية
+  if (url.pathname === '/login') {
+    return NextResponse.redirect(new URL('/Login', request.url));
+  }
+
   const isAdminPath = url.pathname.startsWith('/dashboard');
 
   if (isAdminPath && !token) {
@@ -30,5 +35,5 @@ export async function middleware(request) {
 }
 
 export const config = {
-  matcher: ['/dashboard/:path*', '/addcourse', '/devices','/exam-results','/purchases','/Wallet','/exams','/videos','/files'],
+  matcher: ['/login', '/dashboard/:path*', '/addcourse', '/devices','/exam-results','/purchases','/Wallet','/exams','/videos','/files'],
 };
